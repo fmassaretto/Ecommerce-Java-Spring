@@ -42,7 +42,7 @@ public class OrderService {
 
         orderEntity = orderRepository.save(orderEntity);
 
-        OrderCreatedEvent event = new OrderCreatedEvent(
+        OrderCreatedEvent orderCreatedEvent = new OrderCreatedEvent(
                 orderEntity.getId(),
                 orderEntity.getCustomerId(),
                 orderEntity.getCurrency(),
@@ -65,7 +65,7 @@ public class OrderService {
         outboxEvent.setPublished(false);
         outboxEvent.setOrderEvent(OrderEvent.ORDER_CREATED);
         outboxEvent.setPayload(
-                new Gson().toJson(event)
+                new Gson().toJson(orderCreatedEvent)
         );
 
         orderOutboxEventRepository.save(outboxEvent);
