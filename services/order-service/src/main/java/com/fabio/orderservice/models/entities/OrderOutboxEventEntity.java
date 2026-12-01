@@ -3,6 +3,8 @@ package com.fabio.orderservice.models.entities;
 import com.fabio.orderservice.models.OrderEvent;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,6 +25,7 @@ public class OrderOutboxEventEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
+    @Enumerated(EnumType.STRING)
     private OrderEvent orderEvent;
 
     private UUID orderId;
