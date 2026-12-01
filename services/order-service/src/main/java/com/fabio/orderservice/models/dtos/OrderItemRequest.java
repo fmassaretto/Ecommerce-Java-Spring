@@ -7,9 +7,5 @@ public record OrderItemRequest(
         UUID productId,
         String productName,
         Integer quantity,
-        BigDecimal unityPrice) {
-
-    public BigDecimal getSubTotal() {
-        return unityPrice.multiply(BigDecimal.valueOf(quantity));
-    }
+        BigDecimal unitPrice) {
 }
