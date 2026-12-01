@@ -1,6 +1,5 @@
 package com.fabio.orderservice.models;
 
-import com.fasterxml.jackson.annotation.JsonSetter;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,18 +19,17 @@ public class Order {
 
     private String currency;
 
-    private BigDecimal amount;
+    private BigDecimal totalAmount;
 
-    private Instant created_at;
+    private Instant createdAt;
 
     private List<OrderItem> orderItems;
 
-    @JsonSetter("amount")
-    public void totalAmount(){
-        if (orderItems == null) return;
+    public BigDecimal calculateTotalAmount(){
+        if (orderItems == null) throw new IllegalStateException("orderItems is null");
 
-        orderItems.stream().filter(item -> item.getQuantity() != null || item.getUnityPrice() != null).findAny().orElseThrow();
+        orderItems.forEach(orderItem -> orderItem.setSubTotal(orderItem.calculateSubTotal()));
 
-        this.amount = orderItems.stream().map(OrderItem::getSubTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return orderItems.stream().map(OrderItem::getSubTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 }
