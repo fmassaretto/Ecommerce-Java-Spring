@@ -1,7 +1,15 @@
 package com.fabio.orderservice.models.entities;
 
 import com.fabio.orderservice.models.OrderStatus;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,22 +27,26 @@ public class OrderEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private UUID costumerId;
+    private UUID customerId;
 
     @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
 
     private String currency;
 
-    private BigDecimal amount;
+    private BigDecimal totalAmount;
 
-    private Instant created_at;
+    private Instant createdAt;
 
     @OneToMany(mappedBy = "orderEntity", orphanRemoval = true, cascade = CascadeType.ALL)
-    private List<OrderItemEntity> orderItemEntityEntities;
+    private List<OrderItemEntity> orderItems;
 
-    public BigDecimal getAmount(){
-        return orderItemEntityEntities.stream().map(OrderItemEntity::getSubTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+    public void setOrderItems(List<OrderItemEntity> items) {
+        this.orderItems = items;
+
+        if (items != null) {
+            items.forEach(item -> item.setOrderEntity(this));
+        }
     }
 
 }

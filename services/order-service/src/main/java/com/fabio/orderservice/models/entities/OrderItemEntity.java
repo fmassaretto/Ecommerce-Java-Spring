@@ -23,13 +23,12 @@ public class OrderItemEntity {
 
     private Integer quantity;
 
-    private BigDecimal unityPrice;
+    private BigDecimal unitPrice;
+
+    private BigDecimal subTotal;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "order_id")
+    @JoinColumn(name = "order_entity_id")
     private OrderEntity orderEntity;
 
-    public BigDecimal getSubTotal(){
-        return unityPrice.multiply(BigDecimal.valueOf(quantity));
-    }
 }
