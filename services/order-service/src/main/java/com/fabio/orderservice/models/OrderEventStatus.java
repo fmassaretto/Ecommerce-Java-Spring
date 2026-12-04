@@ -1,5 +1,5 @@
 package com.fabio.orderservice.models;
 
-public enum OrderEvent {
+public enum OrderEventStatus {
     ORDER_CREATED,
 }
