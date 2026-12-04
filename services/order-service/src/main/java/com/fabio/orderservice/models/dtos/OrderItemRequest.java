@@ -1,11 +1,14 @@
 package com.fabio.orderservice.models.dtos;
 
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import java.math.BigDecimal;
 import java.util.UUID;
 
 public record OrderItemRequest(
-        UUID productId,
+        @NotNull UUID productId,
         String productName,
-        Integer quantity,
-        BigDecimal unitPrice) {
+        @NotNull @Positive Integer quantity,
+        @NotNull @Positive BigDecimal unitPrice) {
 }
