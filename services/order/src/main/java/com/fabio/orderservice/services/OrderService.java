@@ -3,7 +3,7 @@ package com.fabio.orderservice.services;
 import com.fabio.orderservice.Repositories.OrderOutboxEventRepository;
 import com.fabio.orderservice.Repositories.OrderRepository;
 import com.fabio.orderservice.models.Order;
-import com.fabio.orderservice.models.OrderEventStatus;
+import com.fabio.orderservice.models.entities.OrderEventType;
 import com.fabio.orderservice.models.OrderStatus;
 import com.fabio.orderservice.models.dtos.OrderCreatedEvent;
 import com.fabio.orderservice.models.dtos.OrderItemEvent;
@@ -71,7 +71,7 @@ public class OrderService {
         outboxEvent.setOrderId(orderEntity.getId());
         outboxEvent.setCreatedAt(Instant.now());
         outboxEvent.setPublished(false);
-        outboxEvent.setOrderEventStatus(OrderEventStatus.ORDER_CREATED);
+        outboxEvent.setOrderEventType(OrderEventType.ORDER_CREATED);
         outboxEvent.setPayload(
                 new Gson().toJson(orderCreatedEvent)
         );

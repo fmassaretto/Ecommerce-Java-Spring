@@ -1,6 +1,5 @@
 package com.fabio.orderservice.models.entities;
 
-import com.fabio.orderservice.models.OrderEventStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -31,7 +30,7 @@ public class OrderOutboxEventEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private OrderEventStatus orderEventStatus;
+    private OrderEventType orderEventType;
 
     @Column(nullable = false)
     private UUID orderId;
